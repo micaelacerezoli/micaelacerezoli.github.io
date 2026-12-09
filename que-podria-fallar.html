@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué podría fallar en un taller? · Micaela Cerezoli</title>
+<meta name="description" content="Señales de alerta, errores frecuentes y ¿cómo prevenirlos antes de que ocurran?">
+<style>
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+/* Marca Micaela Cerezoli: página blanca, caja de 720 px donde encabezado, texto, tablas y cierre comparten el mismo ancho */
+:root{
+  --azul-titulo:#4A86E8;
+  --celeste:#0093C7;
+  --celeste-claro:#52C5EB;
+  --azul-profundo:#004AAD;
+  --texto:#000000;
+  --fondo:#FFFFFF;
+  --f-titulos:Arial, Helvetica, sans-serif;
+  --f-cuerpo:"Barlow", Arial, Helvetica, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto)}
+body{margin:0;font-family:var(--f-cuerpo);font-size:17px;line-height:1.5}
+.pagina{min-height:100vh;display:flex;flex-direction:column;max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 0}
+a{color:var(--azul-profundo)}
+:focus-visible{outline:3px solid var(--azul-titulo);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--azul-profundo);color:#fff;padding:.6rem 1rem;border-radius:6px;font-weight:700;z-index:5}
+.skip:focus{top:8px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.volver:hover{text-decoration:underline}
+.encabezado{display:block;width:100%;height:auto;margin:4px 0 0}
+header.titulo{text-align:center;margin-top:20px}
+.etiqueta{display:inline-block;font-family:var(--f-titulos);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--azul-titulo);padding:4px 10px;border-radius:3px;margin-bottom:10px}
+h1{font-family:var(--f-titulos);font-weight:700;font-size:clamp(24px,5vw,31px);line-height:1.2;color:var(--azul-titulo);margin:0 0 6px;text-wrap:balance}
+.bajada{font-size:18px;margin:0 0 14px;text-wrap:balance}
+.separador{width:80%;height:1px;background:var(--azul-titulo);border:0;margin:0 auto 12px}
+.firma{font-weight:700;color:var(--azul-titulo);margin:0}
+.meta{font-size:14px;margin:2px 0 0}
+article{margin-top:24px}
+article p,article li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+article p{margin:0 0 10px}
+article h2{font-family:var(--f-titulos);font-weight:700;font-size:clamp(23px,4.4vw,30px);line-height:1.2;color:var(--texto);margin:32px 0 10px;text-wrap:balance}
+article h3{font-family:var(--f-titulos);font-weight:700;font-size:clamp(19px,3.6vw,22px);line-height:1.25;color:var(--texto);margin:24px 0 6px;text-wrap:balance}
+article strong{font-weight:700}
+article ul{list-style:none;margin:0 0 12px;padding-left:.5in}
+article ul li{position:relative;margin:0}
+article ul li::before{content:"➢";position:absolute;left:-1.4em;color:var(--texto)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--azul-titulo);background:rgba(82,197,235,.12)}
+blockquote p:last-child{margin:0}
+blockquote p:first-child strong{color:var(--azul-titulo);font-family:var(--f-titulos);text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.alerta{border:1px solid var(--azul-titulo);padding:8px 12px;margin:0 0 14px!important}
+.alerta strong{color:var(--azul-titulo)}
+.tabla{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:.5pt solid #000;padding:6px 8px;text-align:center;vertical-align:middle}
+th{background:var(--azul-titulo);color:#fff;font-family:var(--f-cuerpo);font-weight:700}
+td{text-align:center!important}
+.mascota{float:right;width:30%;margin:0 0 12px 24px}
+.mascota img{display:block;width:100%;height:auto}
+.referencias{margin-top:28px;font-size:15px}
+.referencias h2{font-size:22px}
+.referencias p{text-align:left;padding-left:1.5em;text-indent:-1.5em;margin-bottom:6px}
+.fin{clear:both}
+.pie{margin-top:auto;padding-top:48px}
+.cierre{display:block;width:100%;height:auto}
+.pie nav{text-align:center;padding:4px 0 16px}
+@media (max-width:520px){
+  article p,article li{text-align:left}
+  .mascota{float:none;width:60%;margin:0 auto 14px}
+  article ul{padding-left:1.6em}
+  table{min-width:520px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#articulo">Saltar al artículo</a>
+<div class="pagina">
+  <a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a>
+  <img class="encabezado" src="recursos/encabezado-skyline.webp" width="1440" height="325" alt="Micaela Cerezoli">
+  <main id="articulo">
+    <header class="titulo">
+      
+      <h1>¿Qué podría fallar en un taller?</h1>
+      <p class="bajada">Señales de alerta, errores frecuentes y ¿cómo prevenirlos antes de que ocurran?</p>
+      <hr class="separador">
+      <p class="firma">Mgter. Micaela Nancy Cerezoli</p>
+      <p class="meta">26/09/2026 · 7 min de lectura</p>
+    </header>
+    <article>
+<p>Un taller puede comenzar con entusiasmo y, sin embargo, no producir los resultados esperados. Las personas participan, se realizan actividades, se llenan pizarrones y, al finalizar, la sensación es que “algo faltó”.</p>
+<p>Muchas veces el problema no está en la voluntad de quienes asisten, sino en decisiones de diseño tomadas antes del encuentro o en intervenciones que no se hicieron a tiempo durante la facilitación.</p>
+<p>Reconocer qué puede fallar permite prevenirlo. No se trata de controlar cada detalle, sino de estar atentos a las señales que anticipan dificultades.</p>
+<blockquote>
+<p><strong>Para recordar</strong></p>
+<p>La mayoría de los problemas de un taller no aparecen durante el encuentro: se construyen antes, cuando no se definen con claridad el propósito, los participantes, las reglas ni el resultado esperado.</p>
+</blockquote>
+<h2>El desafío</h2>
+<p>Imaginemos un taller convocado para “mejorar la comunicación interna” o “definir prioridades del área”. La invitación se envía con pocos días de anticipación. El propósito se describe de manera general. No queda claro qué decisiones podrán tomarse ni qué se espera que las personas preparen.</p>
+<p>Durante el encuentro, algunas situaciones comienzan a repetirse:</p>
+<ul>
+<li>Una o dos personas concentran la palabra.</li>
+<li>Otras participan poco o directamente callan.</li>
+<li>Aparecen temas importantes, pero ajenos al objetivo anunciado.</li>
+<li>Las consignas generan respuestas muy diversas porque cada persona las interpreta de manera diferente.</li>
+<li>Se proponen muchas ideas, pero no se establecen criterios para seleccionarlas.</li>
+<li>El tiempo se extiende y el cierre resulta apresurado.</li>
+<li>Al finalizar, no queda claro quién hará qué ni cuándo se revisará lo acordado.</li>
+</ul>
+<p>Estas situaciones no son inevitables. Suelen ser consecuencia de decisiones (o ausencias de decisión) en el diseño del taller.</p>
+<blockquote>
+<p><strong>Para recordar</strong></p>
+<p>Un taller no falla porque las personas no quieren participar. Falla cuando las condiciones para participar no están claramente definidas.</p>
+</blockquote>
+<h2>Una idea para pensar</h2>
+<p>Antes de revisar qué salió mal, conviene preguntar qué condiciones necesita un grupo para poder pensar, conversar y decidir de manera efectiva. La respuesta permite identificar dimensiones que, si se descuidan, pueden hacer fallar un taller:</p>
+<ul>
+<li>Claridad sobre el propósito.</li>
+<li>Participantes adecuados.</li>
+<li>Reglas de juego explícitas.</li>
+<li>Tiempo suficiente.</li>
+<li>Consignas comprensibles.</li>
+<li>Registro visible.</li>
+<li>Cierre con próximos pasos.</li>
+</ul>
+<h3>Cinco señales de que un taller podría fallar</h3>
+<p>1. <strong>Propósito confuso o demasiado amplio.</strong> Cuando el objetivo se expresa como “trabajar en equipo”, “reflexionar sobre el tema” o “intercambiar opiniones”, cada persona puede esperar algo diferente. Algunas llegan buscando decisiones. Otras esperan escuchar. Otras quieren proponer ideas. La conversación se fragmenta porque no hay un foco compartido.</p>
+<p class="alerta">
+<strong>Señal de alerta.</strong> Al inicio del taller, las personas responden de manera muy diversa a la pregunta “¿Para qué nos reunimos hoy?”.
+</p>
+<p>2. <strong>Participantes desalineados con el objetivo.</strong> Un taller puede fallar cuando asisten personas que no tienen relación directa con el tema, cuando faltan quienes toman decisiones o cuando hay diferencias de poder no consideradas. Si quienes deben implementar lo acordado no están presentes, los acuerdos quedarán en el aire. Si quienes tienen autoridad dominan la conversación, es posible que no aparezcan las opiniones más valiosas.</p>
+<p class="alerta">
+<strong>Señal de alerta.</strong> Durante el encuentro, se repiten frases como “esto lo debería ver otra área”, “eso depende de otra decisión” o “nosotros no tenemos capacidad para resolver esto”.
+</p>
+<p>3. <strong>Consignas ambiguas o cambiantes.</strong> Una consigna como “¿Qué opinan?” puede generar respuestas imposibles de comparar. Si además la persona facilitadora modifica la tarea a mitad de camino, el grupo pierde confianza en el proceso.</p>
+<p class="alerta">
+<strong>Señal de alerta.</strong> Las personas preguntan varias veces “¿qué tenemos que hacer?” o entregan productos muy diferentes entre sí.
+</p>
+<p>4. <strong>Falta de registro visible.</strong> Lo que no se registra puede perderse, reinterpretarse o quedar sujeto a la memoria de quienes hablan más fuerte. Cuando la conversación no deja huella, es difícil construir acuerdos.</p>
+<p class="alerta">
+<strong>Señal de alerta.</strong> Al finalizar, diferentes personas recuerdan decisiones distintas o no pueden precisar qué se acordó.
+</p>
+<p>5. <strong>Cierre sin próximos pasos.</strong> Un taller puede ser participativo y, aun así, no producir resultados si termina sin responsables, plazos ni mecanismos de seguimiento.</p>
+<p class="alerta">
+<strong>Señal de alerta.</strong> La última pregunta del encuentro es “¿Alguien quiere agregar algo?” en lugar de “¿Qué haremos ahora y quién se hará responsable?”.
+</p>
+<h3>Errores frecuentes en la facilitación</h3>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th>Error</th>
+<th>Consecuencia</th>
+<th>Prevención</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intentar cubrir demasiados temas</td>
+<td>Superficialidad y cansancio</td>
+<td>Definir un propósito acotado y realista</td>
+</tr>
+<tr class="even">
+<td>Debatir soluciones antes de comprender el problema</td>
+<td>Decisiones prematuras o equivocadas</td>
+<td>Reservar un momento explícito para análisis antes de decidir</td>
+</tr>
+<tr class="odd">
+<td>Confundir participación con unanimidad</td>
+<td>Presión para coincidir y silenciamiento de diferencias</td>
+<td>Aclarar que se buscan aportes diversos, no consenso forzado</td>
+</tr>
+<tr class="even">
+<td>Permitir que una persona domine la conversación</td>
+<td>Pérdida de voces valiosas</td>
+<td>Alternar momentos individuales, en parejas y grupales</td>
+</tr>
+<tr class="odd">
+<td>No acordar criterios antes de priorizar</td>
+<td>Decisiones basadas en preferencias personales</td>
+<td>Explicitar criterios de impacto, viabilidad, urgencia, etc.</td>
+</tr>
+<tr class="even">
+<td>Registrar solo lo que coincide con la mirada de quien coordina</td>
+<td>Sesgo en la construcción colectiva</td>
+<td>Verificar con el grupo que el registro representa la conversación</td>
+</tr>
+<tr class="odd">
+<td>Utilizar dinámicas sin relación con el propósito</td>
+<td>Actividad por actividad, sin resultado</td>
+<td>Preguntar para qué sirve cada dinámica antes de incluirla</td>
+</tr>
+<tr class="even">
+<td>Extender el taller más allá del tiempo planificado</td>
+<td>Cansancio y pérdida de calidad</td>
+<td>Diseñar una agenda realista y respetarla</td>
+</tr>
+</tbody>
+</table></div>
+<h2>¿Cómo prevenir estos problemas?</h2>
+<h3>Antes del taller</h3>
+<ul>
+<li>Definir un propósito concreto y comunicarlo en la invitación.</li>
+<li>Seleccionar participantes según el objetivo.</li>
+<li>Enviar información previa si es necesaria.</li>
+<li>Preparar materiales y condiciones de espacio.</li>
+<li>Prever momentos para explorar, ordenar y decidir.</li>
+</ul>
+<h3>Durante el taller</h3>
+<ul>
+<li>Abrir explicando claramente el propósito y el resultado esperado.</li>
+<li>Establecer reglas de participación consensuadas.</li>
+<li>Hacer consignas observables y verificar comprensión.</li>
+<li>Registrar de manera visible.</li>
+<li>Intervenir cuando la conversación se desvía o se bloquea.</li>
+<li>Reservar tiempo para cerrar con próximos pasos.</li>
+</ul>
+<h3>Después del taller</h3>
+<ul>
+<li>Compartir el registro con todas las personas participantes.</li>
+<li>Confirmar responsables y plazos.</li>
+<li>Revisar avances en una instancia posterior.</li>
+</ul>
+<h2>Para cerrar</h2>
+<div class="mascota">
+<img src="recursos/mascota-libreta.webp" alt="Cami, el camaleón de anteojos, toma notas en una libreta." loading="lazy">
+</div>
+<p>Un taller falla cuando las condiciones para participar, comprender y decidir no están claramente definidas. La buena noticia es que la mayoría de estos problemas pueden prevenirse con diseño y atención a las señales tempranas.</p>
+<p>Reconocer qué podría fallar no significa desconfiar del grupo. Significa cuidar las condiciones para que el grupo pueda hacer lo mejor de sí.</p>
+<h3>Matriz de riesgos y acciones preventivas</h3>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th>Riesgo</th>
+<th>Señal temprana</th>
+<th>Acción preventiva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Propósito confuso</td>
+<td>Expectativas muy diversas al inicio</td>
+<td>Enviar invitación clara y verificar comprensión al abrir</td>
+</tr>
+<tr class="even">
+<td>Participantes inadecuados</td>
+<td>Frases como “esto no nos compete”</td>
+<td>Revisar lista de invitados antes de convocar</td>
+</tr>
+<tr class="odd">
+<td>Consignas ambiguas</td>
+<td>Preguntas repetidas sobre qué hacer</td>
+<td>Escribir consignas completas y verificar entendimiento</td>
+</tr>
+<tr class="even">
+<td>Conversación dominada</td>
+<td>Pocas personas hablan la mayor parte del tiempo</td>
+<td>Alternar formatos individuales y grupales</td>
+</tr>
+<tr class="odd">
+<td>Sin registro</td>
+<td>Dificultad para recordar lo hablado</td>
+<td>Designar quién registra y hacerlo visible</td>
+</tr>
+<tr class="even">
+<td>Sin cierre</td>
+<td>Terminar sin responsables ni plazos</td>
+<td>Reservar últimos 10 minutos para próximos pasos</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    <div class="fin"></div>
+  </main>
+  <footer class="pie">
+    <img class="cierre" src="recursos/cierre-skyline.webp" width="1440" height="169" alt="">
+    <nav aria-label="Volver"><a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a></nav>
+  </footer>
+</div>
+</body>
+</html>

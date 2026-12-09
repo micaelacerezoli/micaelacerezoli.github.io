@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De la hoja en blanco a un plan de trabajo · Micaela Cerezoli</title>
+<meta name="description" content="De la hoja en blanco a un plan de trabajo">
+<style>
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+/* Marca Micaela Cerezoli: página blanca, caja de 720 px donde encabezado, texto, tablas y cierre comparten el mismo ancho */
+:root{
+  --azul-titulo:#4A86E8;
+  --celeste:#0093C7;
+  --celeste-claro:#52C5EB;
+  --azul-profundo:#004AAD;
+  --texto:#000000;
+  --fondo:#FFFFFF;
+  --f-titulos:Arial, Helvetica, sans-serif;
+  --f-cuerpo:"Barlow", Arial, Helvetica, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto)}
+body{margin:0;font-family:var(--f-cuerpo);font-size:17px;line-height:1.5}
+.pagina{min-height:100vh;display:flex;flex-direction:column;max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 0}
+a{color:var(--azul-profundo)}
+:focus-visible{outline:3px solid var(--azul-titulo);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--azul-profundo);color:#fff;padding:.6rem 1rem;border-radius:6px;font-weight:700;z-index:5}
+.skip:focus{top:8px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.volver:hover{text-decoration:underline}
+.encabezado{display:block;width:100%;height:auto;margin:4px 0 0}
+header.titulo{text-align:center;margin-top:20px}
+.etiqueta{display:inline-block;font-family:var(--f-titulos);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--azul-titulo);padding:4px 10px;border-radius:3px;margin-bottom:10px}
+h1{font-family:var(--f-titulos);font-weight:700;font-size:clamp(24px,5vw,31px);line-height:1.2;color:var(--azul-titulo);margin:0 0 6px;text-wrap:balance}
+.bajada{font-size:18px;margin:0 0 14px;text-wrap:balance}
+.separador{width:80%;height:1px;background:var(--azul-titulo);border:0;margin:0 auto 12px}
+.firma{font-weight:700;color:var(--azul-titulo);margin:0}
+.meta{font-size:14px;margin:2px 0 0}
+article{margin-top:24px}
+article p,article li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+article p{margin:0 0 10px}
+article h2{font-family:var(--f-titulos);font-weight:700;font-size:clamp(23px,4.4vw,30px);line-height:1.2;color:var(--texto);margin:32px 0 10px;text-wrap:balance}
+article h3{font-family:var(--f-titulos);font-weight:700;font-size:clamp(19px,3.6vw,22px);line-height:1.25;color:var(--texto);margin:24px 0 6px;text-wrap:balance}
+article strong{font-weight:700}
+article ul{list-style:none;margin:0 0 12px;padding-left:.5in}
+article ul li{position:relative;margin:0}
+article ul li::before{content:"➢";position:absolute;left:-1.4em;color:var(--texto)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--azul-titulo);background:rgba(82,197,235,.12)}
+blockquote p:last-child{margin:0}
+blockquote p:first-child strong{color:var(--azul-titulo);font-family:var(--f-titulos);text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.alerta{border:1px solid var(--azul-titulo);padding:8px 12px;margin:0 0 14px!important}
+.alerta strong{color:var(--azul-titulo)}
+.tabla{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:.5pt solid #000;padding:6px 8px;text-align:center;vertical-align:middle}
+th{background:var(--azul-titulo);color:#fff;font-family:var(--f-cuerpo);font-weight:700}
+td{text-align:center!important}
+.mascota{float:right;width:30%;margin:0 0 12px 24px}
+.mascota img{display:block;width:100%;height:auto}
+.referencias{margin-top:28px;font-size:15px}
+.referencias h2{font-size:22px}
+.referencias p{text-align:left;padding-left:1.5em;text-indent:-1.5em;margin-bottom:6px}
+.fin{clear:both}
+.pie{margin-top:auto;padding-top:48px}
+.cierre{display:block;width:100%;height:auto}
+.pie nav{text-align:center;padding:4px 0 16px}
+@media (max-width:520px){
+  article p,article li{text-align:left}
+  .mascota{float:none;width:60%;margin:0 auto 14px}
+  article ul{padding-left:1.6em}
+  table{min-width:520px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#articulo">Saltar al artículo</a>
+<div class="pagina">
+  <a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a>
+  <img class="encabezado" src="recursos/encabezado-skyline.webp" width="1440" height="325" alt="Micaela Cerezoli">
+  <main id="articulo">
+    <header class="titulo">
+      
+      <h1>De la hoja en blanco a un plan de trabajo</h1>
+      
+      <hr class="separador">
+      <p class="firma">Mgter. Micaela Nancy Cerezoli</p>
+      <p class="meta">20/09/2026 · 7 min de lectura</p>
+    </header>
+    <article>
+<p>Hay reuniones de gabinete que comienzan con una sensación bastante conocida: hay mucho para hacer y no está claro por dónde empezar.</p>
+<p>Cada área llega con sus prioridades. Obras necesita resolver infraestructura. Desarrollo Social plantea nuevas demandas. Ambiente tiene proyectos pendientes. Educación propone actividades. Desarrollo Económico necesita acompañar al sector productivo. A esto se suman compromisos asumidos, urgencias cotidianas, pedidos de vecinos, programas provinciales o nacionales, proyectos que ya están en marcha y nuevas ideas.</p>
+<p>El problema no suele ser la falta de información. Muchas veces ocurre exactamente lo contrario: hay tanta información que resulta difícil convertirla en una decisión.</p>
+<p>Frente a esa situación, la hoja en blanco puede paralizar. ¿Qué ponemos primero? ¿Cuál de todos estos problemas debería transformarse en una prioridad de gestión? ¿Cómo pasamos de una lista extensa de actividades a un plan de trabajo que pueda ser comprendido, gestionado y revisado?</p>
+<p>Facilitar ese proceso implica ayudar al equipo a salir del inventario de problemas para construir un foco compartido.</p>
+<h2>El desafío</h2>
+<p>Imaginemos una dirección municipal que necesita organizar su plan de trabajo junto con el intendente y el gabinete.</p>
+<p>El primer impulso puede ser hacer una lista: tenemos que mejorar determinado servicio; organizar capacitaciones; desarrollar actividades con vecinos; poner en marcha un nuevo programa; coordinar con otras áreas; resolver un problema territorial; generar información; comunicar mejor; terminar proyectos pendientes.</p>
+<p>La lista crece rápidamente. Y aparece una dificultad adicional: problemas, objetivos, actividades, demandas e ideas terminan ubicados en el mismo nivel.</p>
+<p>“Mejorar la participación ciudadana” convive con “hacer tres talleres”. “Fortalecer el desarrollo económico local” aparece junto a “crear una base de datos”. “Mejorar el ambiente” se mezcla con “realizar una campaña”.</p>
+<p>Antes de priorizar, entonces, hay que ordenar. Una actividad no es una meta. Una urgencia no necesariamente constituye una prioridad estratégica. Y una buena idea no necesariamente necesita implementarse ahora.</p>
+<h2>Una idea para pensar</h2>
+<p>Cuando todo parece importante, una buena estrategia es no comenzar por las actividades.</p>
+<p>En lugar de preguntar “¿Qué vamos a hacer este año?”, podemos comenzar preguntando: “¿Qué cambio concreto queremos producir?”</p>
+<p>Ese pequeño movimiento modifica la conversación.</p>
+<p>Supongamos que una Dirección de Desarrollo Económico enumera veinte posibles acciones: capacitaciones, ferias, reuniones con comerciantes, relevamientos, rondas de negocios, asesoramientos, programas para emprendedores y articulaciones con universidades.</p>
+<p>En lugar de decidir inmediatamente cuáles realizar, el equipo podría preguntarse: “¿Qué situación queremos que sea diferente dentro de doce meses?” La respuesta empieza a construir una meta. Por ejemplo: “Fortalecer las capacidades de emprendimientos y comercios locales para mejorar sus posibilidades de desarrollo y vinculación”.</p>
+<p>Ahora las actividades pueden evaluarse respecto de esa meta. Ya no se trata de hacer veinte cosas. Se trata de identificar qué conjunto de acciones tiene mayor capacidad de contribuir al resultado buscado.</p>
+<h3>Cinco tips para salir del caos de información</h3>
+<p>1. <strong>Sacar todo de la cabeza antes de ordenar.</strong> Primero hay que permitir que aparezca la información. Problemas, proyectos, compromisos, demandas, actividades e ideas pueden volcarse en tarjetas, post-its o un tablero digital. En esta primera instancia no es necesario priorizar. El objetivo es hacer visible el universo de trabajo.</p>
+<p>2. <strong>Agrupar antes de elegir.</strong> Cuando tenemos cuarenta tarjetas frente a nosotros, probablemente no tengamos cuarenta problemas diferentes. Podemos encontrar familias: infraestructura, capacidades, articulación, información, participación, comunicación, normativa, servicios. Agrupar reduce complejidad y permite empezar a reconocer patrones.</p>
+<p>3. <strong>Separar problemas de actividades.</strong> Una pregunta sencilla ayuda: “¿Esto describe algo que queremos cambiar o algo que queremos hacer?”. Si queremos hacerlo, probablemente sea una acción. Si queremos cambiarlo, puede estar señalando un problema, una necesidad o un resultado esperado.</p>
+<p>4. <strong>Priorizar con criterios explícitos.</strong> No alcanza con votar aquello que parece más importante. Antes de priorizar conviene acordar criterios: impacto esperado, urgencia, cantidad de personas alcanzadas, viabilidad, recursos disponibles, capacidad municipal para intervenir y relación con las prioridades de gobierno.</p>
+<p>5. <strong>Aceptar que priorizar también significa postergar.</strong> Si al terminar una priorización todo sigue siendo prioritario, en realidad no priorizamos. Un buen proceso permite distinguir entre ahora, después y no en este momento.</p>
+<h2>¿Cómo llevarlo a un taller?</h2>
+<p>Para construir un plan de trabajo municipal, propondría no comenzar mostrando una planilla vacía. Empezaría construyendo una conversación estructurada.</p>
+<ul>
+<li>Momento 1. ¿Dónde estamos?</li>
+<li>Momento 2. Ordenar el mapa</li>
+<li>Momento 3. Elegir dónde poner la energía</li>
+<li>Momento 4. Formular una meta</li>
+<li>Momento 5. Construir la ruta de acciones</li>
+</ul>
+<h3>Un tip adicional: construir un “estacionamiento”</h3>
+<p>Durante una reunión de planificación siempre aparecen buenas ideas que no corresponden al foco que se está trabajando.</p>
+<p>En lugar de descartarlas o permitir que desvíen toda la conversación, puede crearse un espacio visible denominado “ESTACIONAMIENTO / PARA REVISAR DESPUÉS”.</p>
+<p>Allí colocamos proyectos, problemas e ideas que merecen ser retomados, pero no necesitan resolverse en ese momento. Es una herramienta muy sencilla para reducir una de las ansiedades más frecuentes de la priorización: la sensación de que si algo no queda seleccionado, desaparece.</p>
+<h2>¿Qué aprendizaje nos llevamos?</h2>
+<div class="mascota">
+<img src="recursos/mascota-pensando.webp" alt="Cami, el camaleón de anteojos, piensa sentado sobre un libro con una nube de ideas." loading="lazy">
+</div>
+<p>Planificar no significa llenar una planilla. Significa tomar decisiones sobre dónde poner la energía de una organización. En una gestión municipal, donde las demandas son múltiples y los recursos siempre tienen algún límite, esa conversación es especialmente importante.</p>
+<p>La hoja en blanco deja de ser un problema cuando dejamos de intentar llenarla inmediatamente con actividades y comenzamos por construir un foco: ordenar la información, distinguir problemas de acciones, acordar criterios, priorizar, formular una meta y recién entonces diseñar el camino para alcanzarla.</p>
+<p>Un plan de trabajo puede comenzar, entonces, con una pregunta mucho más sencilla que una gran matriz de planificación: Si dentro de un año miramos hacia atrás, ¿qué tendría que haber cambiado para poder decir que valió la pena poner nuestra energía en este desafío?</p>
+<h3>Matriz simple para sistematizar el plan</h3>
+<table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Meta</th>
+<th>Línea de acción</th>
+<th>Actividad</th>
+<th>Responsable</th>
+<th>Plazo</th>
+<th>Evidencia / indicador</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cambio que buscamos</td>
+<td>Camino de intervención</td>
+<td>Acción concreta</td>
+<td>Área/persona</td>
+<td>Fecha</td>
+<td>¿Cómo sabemos que avanzamos?</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    <div class="fin"></div>
+  </main>
+  <footer class="pie">
+    <img class="cierre" src="recursos/cierre-skyline.webp" width="1440" height="169" alt="">
+    <nav aria-label="Volver"><a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a></nav>
+  </footer>
+</div>
+</body>
+</html>

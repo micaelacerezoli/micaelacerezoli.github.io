@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prospectiva y gobernanza anticipatoria · Micaela Cerezoli</title>
+<meta name="description" content="Pensar el futuro para decidir mejor hoy">
+<style>
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+/* Marca Micaela Cerezoli: página blanca, caja de 720 px donde encabezado, texto, tablas y cierre comparten el mismo ancho */
+:root{
+  --azul-titulo:#4A86E8;
+  --celeste:#0093C7;
+  --celeste-claro:#52C5EB;
+  --azul-profundo:#004AAD;
+  --texto:#000000;
+  --fondo:#FFFFFF;
+  --f-titulos:Arial, Helvetica, sans-serif;
+  --f-cuerpo:"Barlow", Arial, Helvetica, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto)}
+body{margin:0;font-family:var(--f-cuerpo);font-size:17px;line-height:1.5}
+.pagina{min-height:100vh;display:flex;flex-direction:column;max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 0}
+a{color:var(--azul-profundo)}
+:focus-visible{outline:3px solid var(--azul-titulo);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--azul-profundo);color:#fff;padding:.6rem 1rem;border-radius:6px;font-weight:700;z-index:5}
+.skip:focus{top:8px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.volver:hover{text-decoration:underline}
+.encabezado{display:block;width:100%;height:auto;margin:4px 0 0}
+header.titulo{text-align:center;margin-top:20px}
+.etiqueta{display:inline-block;font-family:var(--f-titulos);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--azul-titulo);padding:4px 10px;border-radius:3px;margin-bottom:10px}
+h1{font-family:var(--f-titulos);font-weight:700;font-size:clamp(24px,5vw,31px);line-height:1.2;color:var(--azul-titulo);margin:0 0 6px;text-wrap:balance}
+.bajada{font-size:18px;margin:0 0 14px;text-wrap:balance}
+.separador{width:80%;height:1px;background:var(--azul-titulo);border:0;margin:0 auto 12px}
+.firma{font-weight:700;color:var(--azul-titulo);margin:0}
+.meta{font-size:14px;margin:2px 0 0}
+article{margin-top:24px}
+article p,article li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+article p{margin:0 0 10px}
+article h2{font-family:var(--f-titulos);font-weight:700;font-size:clamp(23px,4.4vw,30px);line-height:1.2;color:var(--texto);margin:32px 0 10px;text-wrap:balance}
+article h3{font-family:var(--f-titulos);font-weight:700;font-size:clamp(19px,3.6vw,22px);line-height:1.25;color:var(--texto);margin:24px 0 6px;text-wrap:balance}
+article strong{font-weight:700}
+article ul{list-style:none;margin:0 0 12px;padding-left:.5in}
+article ul li{position:relative;margin:0}
+article ul li::before{content:"➢";position:absolute;left:-1.4em;color:var(--texto)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--azul-titulo);background:rgba(82,197,235,.12)}
+blockquote p:last-child{margin:0}
+blockquote p:first-child strong{color:var(--azul-titulo);font-family:var(--f-titulos);text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.alerta{border:1px solid var(--azul-titulo);padding:8px 12px;margin:0 0 14px!important}
+.alerta strong{color:var(--azul-titulo)}
+.tabla{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:.5pt solid #000;padding:6px 8px;text-align:center;vertical-align:middle}
+th{background:var(--azul-titulo);color:#fff;font-family:var(--f-cuerpo);font-weight:700}
+td{text-align:center!important}
+.mascota{float:right;width:30%;margin:0 0 12px 24px}
+.mascota img{display:block;width:100%;height:auto}
+.referencias{margin-top:28px;font-size:15px}
+.referencias h2{font-size:22px}
+.referencias p{text-align:left;padding-left:1.5em;text-indent:-1.5em;margin-bottom:6px}
+.fin{clear:both}
+.pie{margin-top:auto;padding-top:48px}
+.cierre{display:block;width:100%;height:auto}
+.pie nav{text-align:center;padding:4px 0 16px}
+@media (max-width:520px){
+  article p,article li{text-align:left}
+  .mascota{float:none;width:60%;margin:0 auto 14px}
+  article ul{padding-left:1.6em}
+  table{min-width:520px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#articulo">Saltar al artículo</a>
+<div class="pagina">
+  <a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a>
+  <img class="encabezado" src="recursos/encabezado-skyline.webp" width="1440" height="325" alt="Micaela Cerezoli">
+  <main id="articulo">
+    <header class="titulo">
+      <span class="etiqueta">Capítulo especial</span>
+      <h1>Prospectiva y gobernanza anticipatoria</h1>
+      <p class="bajada">Pensar el futuro para decidir mejor hoy</p>
+      <hr class="separador">
+      <p class="firma">Mgter. Micaela Nancy Cerezoli</p>
+      <p class="meta">09/12/2026 · 8 min de lectura</p>
+    </header>
+    <article>
+<p>Hay reuniones de gabinete que empiezan siempre igual: la urgencia del día se come la agenda y el tema de fondo queda para “la próxima”. La inundación, la planta que cierra, la demanda de vivienda que crece. Casi todo lo que hoy nos sorprende estaba anunciado en alguna señal que no supimos leer.</p>
+<p>La prospectiva nace de esa incomodidad. No promete adivinar el futuro: propone explorar los futuros posibles para decidir mejor hoy. En estas páginas repasamos qué es, de dónde viene, cómo trabaja y para qué sirve, y miramos hacia dónde va el campo: la gobernanza anticipatoria.</p>
+<h2>¿Qué es la prospectiva?</h2>
+<p>Michel Godet (2007) la definió como la anticipación al servicio de la acción. Su punto de partida es que el futuro todavía no existe: no es la consecuencia mecánica del presente, sino un abanico de posibilidades que depende, en buena parte, de lo que hagamos.</p>
+<p>Por eso se distingue del pronóstico, que proyecta tendencias y busca el futuro más probable. La prospectiva reconoce futuros múltiples, los explora de manera sistemática y elige cuál queremos construir. Javier Medina Vásquez y Edgar Ortegón (2006) señalan dos caras complementarias:</p>
+<ul>
+<li><strong>Prospectiva cognitiva:</strong> analiza las tendencias y los hechos portadores de futuro.</li>
+<li><strong>Prospectiva estratégica:</strong> usa ese conocimiento para orientar un territorio hacia un futuro deseado.</li>
+</ul>
+<p>Una tendencia no es un destino.</p>
+<h2>Un poco de historia</h2>
+<p>Los estudios del futuro modernos nacen después de la Segunda Guerra Mundial. En Estados Unidos, en la RAND Corporation, Herman Kahn (Kahn y Wiener, 1967) popularizó la idea de “escenario”, y Olaf Helmer y Norman Dalkey crearon el método Delphi (Dalkey y Helmer, 1963). En Francia, Gaston Berger (1964) acuñó el término <em>prospective</em>, Bertrand de Jouvenel (1964) fundó Futuribles y Michel Godet sistematizó una “caja de herramientas” que hoy se usa en todo el mundo (Fernández Güell, 2011). En Japón, la prospectiva tecnológica orientó a la industria mediante acuerdos entre gobierno, empresas y universidades: la triple hélice.</p>
+<p>En los setenta, <em>Los límites del crecimiento</em> (Meadows et al., 1972), basado en la dinámica de sistemas de Jay Forrester (1971), mostró que el futuro global podía modelarse. Desde entonces la disciplina cambió de piel: una primera generación anticipaba con modelos y expertos; una segunda asumió los futuros múltiples y la complejidad; la tercera, o construcción social de futuros (Medina Vásquez y Ortegón, 2006), suma a la ciudadanía y a los actores del territorio como protagonistas.</p>
+<h2>Los métodos</h2>
+<p>Un estudio prospectivo sigue un recorrido ordenado en seis pasos: (1) describir el sistema, su territorio y su horizonte temporal; (2) detectar las variables clave; (3) conocer a los protagonistas públicos, privados y de la sociedad civil; (4) mapear los vínculos entre variables y actores; (5) formular interrogantes estratégicos e hipótesis; y (6) construir y priorizar escenarios. Cada paso tiene sus herramientas:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Para qué sirve</th>
+<th>Paso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entrevistas y talleres con expertos</td>
+<td>Detectar variables y protagonistas</td>
+<td>2 y 3</td>
+</tr>
+<tr class="even">
+<td>Análisis estructural (MICMAC; Godet, 2007)</td>
+<td>Ordenar variables según influencia y dependencia</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Juego de actores (MACTOR; Godet, 2007)</td>
+<td>Analizar alianzas y conflictos</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Delphi (Dalkey y Helmer, 1963)</td>
+<td>Consultar expertos en rondas hasta acercar posiciones</td>
+<td>2 a 5</td>
+</tr>
+<tr class="odd">
+<td>Impactos cruzados (KSIM; Kane, 1972)</td>
+<td>Simular cómo interactúan las variables</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Análisis morfológico</td>
+<td>Combinar hipótesis en escenarios</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>En contextos con poca información cuantitativa, la matriz de impactos y el consenso entre expertos rinden mucho con pocos recursos.</p>
+<h2>Los escenarios</h2>
+<p>Un escenario es una descripción coherente de un futuro posible y del camino que lleva hasta él. No es una predicción: es una hipótesis bien armada que nos permite ensayar decisiones antes de tomarlas. Se construye combinando las respuestas posibles a cada interrogante estratégico y descartando las combinaciones incoherentes. Solemos trabajar con cuatro:</p>
+<ul>
+<li><strong>Tendencial:</strong> qué pasa si todo sigue como hasta ahora.</li>
+<li><strong>Pesimista:</strong> qué pasa si los riesgos se materializan.</li>
+<li><strong>Optimista:</strong> qué pasa si las oportunidades se aprovechan.</li>
+<li><strong>Apuesta o deseable:</strong> el futuro que elegimos construir y sobre el que se ancla el plan.</li>
+</ul>
+<p>Luego se priorizan según su probabilidad y factibilidad, por ejemplo con cadenas de Markov (Godet, 2007). La pregunta clave no es cuál va a ocurrir, sino qué hacemos hoy para que el deseable sea posible.</p>
+<h2>¿Para qué se estudia?</h2>
+<p>Para gobernar con menos sorpresas. La prospectiva reduce la incertidumbre, da sustento a planes de largo plazo que trascienden una gestión, permite testear políticas frente a distintos futuros y construye acuerdos al sentar a la misma mesa al Estado, las empresas, la universidad y la sociedad civil.</p>
+<p>En el territorio se traduce en preguntas concretas: ¿qué pasa con nuestra matriz productiva si cambia la logística regional? ¿Cómo planificamos Obras si el clima trae más lluvias intensas? ¿Qué demanda tendrá Desarrollo Social dentro de diez años? Un municipio que se hace estas preguntas a tiempo decide distinto.</p>
+<h2>Qué es hoy la gobernanza anticipatoria</h2>
+<p>La gobernanza anticipatoria es el paso siguiente: convertir la anticipación en una capacidad permanente del Estado. Ya no alcanza con un buen informe de escenarios en un cajón; la mirada de futuro tiene que entrar en el presupuesto, en las leyes y en la gestión cotidiana.</p>
+<p>La OCDE (Tõnurist y Orlik, 2025) la define como un enfoque que integra prospectiva estratégica, experimentación e innovación. Propone el marco FIELDSCOPES: cinco dimensiones (preparación para el futuro, innovación, resistencia, largo plazo y dirección) y seis condiciones habilitantes, como el apoyo del liderazgo, las competencias de los equipos, la observación de señales y la participación. También advierte que su uso sistemático en los gobiernos todavía es escaso.</p>
+<p>Naciones Unidas le dio rango global en 2024 con la Declaración sobre las Generaciones Futuras, anexa al Pacto para el Futuro, que pide incorporar la prospectiva y el pensamiento de largo plazo en las políticas públicas (Naciones Unidas, 2024). Sin embargo, analistas del Stimson Center (2026) advierten que la Declaración todavía no tiene una institución propia que la implemente.</p>
+<p>En América Latina, la CEPAL propuso crear Comisiones de Futuro parlamentarias, inspiradas en Finlandia, Chile y Uruguay (Medina Vásquez, Pizarro y Bustamante, 2025), y lanzó la <em>Guía básica de gobernanza anticipatoria para funcionarios públicos</em> (CEPAL, 2025), que combina visión de largo plazo, planificación en varios horizontes y adaptación continua. Hoy este enfoque descansa en cuatro pilares:</p>
+<ul>
+<li><strong>Vigilancia:</strong> observar señales débiles y tendencias de manera continua.</li>
+<li><strong>Institucionalidad:</strong> unidades o comisiones de futuro con mandato y recursos.</li>
+<li><strong>Participación:</strong> construir futuros con la ciudadanía, no solo con expertos.</li>
+<li><strong>Aprendizaje:</strong> experimentar, evaluar y ajustar sobre la marcha.</li>
+</ul>
+<h2>¿Qué aprendizaje nos llevamos?</h2>
+<div class="mascota">
+<img src="recursos/mascota-futuro.webp" alt="Cami, el camaleón de anteojos, mira una tablet junto a un reloj de arena." loading="lazy">
+</div>
+<p>La prospectiva nos enseñó que el futuro no se adivina: se explora y se construye. La gobernanza anticipatoria nos plantea un desafío mayor: que esa forma de pensar deje de depender de un estudio puntual y pase a formar parte de cómo decide el Estado.</p>
+<p>Para los gobiernos locales no hacen falta grandes estructuras. Alcanza con empezar por una mesa que revise señales cada trimestre, un escenario pesimista discutido antes del presupuesto o un taller donde vecinos y técnicos imaginen juntos el barrio dentro de veinte años.</p>
+<p>Queda una pregunta para la próxima reunión de gabinete: ¿cuál de las urgencias de hoy pudimos haber visto venir, y qué señal estamos ignorando ahora?</p>
+<blockquote>
+<p><strong>Para recordar</strong></p>
+<p>Anticipar no es predecir. Es prepararse.</p>
+</blockquote>
+<section class="referencias">
+<h2>Referencias</h2>
+<p>Berger, G. (1964). <em>Phénoménologie du temps et prospective</em>. Presses Universitaires de France.</p>
+<p>CEPAL (2025). <em>Guía básica de gobernanza anticipatoria</em>. Comisión Económica para América Latina y el Caribe.</p>
+<p>Dalkey, N. y Helmer, O. (1963). An experimental application of the Delphi method to the use of experts. <em>Management Science</em>, 9(3), 458-467.</p>
+<p>Fernández Güell, J. M. (2011). Recuperación de los estudios del futuro a través de la prospectiva territorial. <em>Ciudad y Territorio. Estudios Territoriales</em>, (167), 11-32.</p>
+<p>Forrester, J. W. (1971). <em>World dynamics</em>. Wright-Allen Press.</p>
+<p>Godet, M. (2007). Prospectiva estratégica: problemas y métodos. <em>Cuadernos de LIPSOR</em>, 20. LIPSOR.</p>
+<p>Jouvenel, B. de (1964). <em>L’art de la conjecture</em>. Éditions du Rocher.</p>
+<p>Kahn, H. y Wiener, A. J. (1967). <em>The year 2000: A framework for speculation on the next thirty-three years</em>. Macmillan.</p>
+<p>Kane, J. (1972). A primer for a new cross-impact language: KSIM. <em>Technological Forecasting and Social Change</em>, 4(2), 129-142.</p>
+<p>Meadows, D. H., Meadows, D. L., Randers, J. y Behrens, W. W. (1972). <em>The limits to growth</em>. Universe Books.</p>
+<p>Medina Vásquez, J. y Ortegón, E. (2006). <em>Manual de prospectiva y decisión estratégica: bases teóricas e instrumentos para América Latina y el Caribe</em>. CEPAL-ILPES.</p>
+<p>Medina Vásquez, J., Pizarro, P. y Bustamante, A. (2025). <em>Gobernanza anticipatoria y prospectiva legislativa: un imperativo para América Latina y el Caribe</em> (LC/TS.2025/34). CEPAL.</p>
+<p>Naciones Unidas (2024). <em>Pacto para el Futuro, Pacto Digital Global y Declaración sobre las Generaciones Futuras</em> (A/RES/79/1).</p>
+<p>Stimson Center (2026). <em>The orphan of the Summit of the Future: The Declaration on Future Generations</em>.</p>
+<p>Tõnurist, P. y Orlik, J. (2025). <em>Towards anticipatory governance guidelines for public sector organisations</em>. OECD Working Papers on Public Governance, 82. OECD Publishing.</p>
+</section>
+
+    </article>
+    <div class="fin"></div>
+  </main>
+  <footer class="pie">
+    <img class="cierre" src="recursos/cierre-skyline.webp" width="1440" height="169" alt="">
+    <nav aria-label="Volver"><a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a></nav>
+  </footer>
+</div>
+</body>
+</html>

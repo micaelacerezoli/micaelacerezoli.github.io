@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuando el taller se traba · Micaela Cerezoli</title>
+<meta name="description" content="Cómo reactivar al grupo ante los comentarios negativos">
+<style>
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+/* Marca Micaela Cerezoli: página blanca, caja de 720 px donde encabezado, texto, tablas y cierre comparten el mismo ancho */
+:root{
+  --azul-titulo:#4A86E8;
+  --celeste:#0093C7;
+  --celeste-claro:#52C5EB;
+  --azul-profundo:#004AAD;
+  --texto:#000000;
+  --fondo:#FFFFFF;
+  --f-titulos:Arial, Helvetica, sans-serif;
+  --f-cuerpo:"Barlow", Arial, Helvetica, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto)}
+body{margin:0;font-family:var(--f-cuerpo);font-size:17px;line-height:1.5}
+.pagina{min-height:100vh;display:flex;flex-direction:column;max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 0}
+a{color:var(--azul-profundo)}
+:focus-visible{outline:3px solid var(--azul-titulo);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--azul-profundo);color:#fff;padding:.6rem 1rem;border-radius:6px;font-weight:700;z-index:5}
+.skip:focus{top:8px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.volver:hover{text-decoration:underline}
+.encabezado{display:block;width:100%;height:auto;margin:4px 0 0}
+header.titulo{text-align:center;margin-top:20px}
+.etiqueta{display:inline-block;font-family:var(--f-titulos);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--azul-titulo);padding:4px 10px;border-radius:3px;margin-bottom:10px}
+h1{font-family:var(--f-titulos);font-weight:700;font-size:clamp(24px,5vw,31px);line-height:1.2;color:var(--azul-titulo);margin:0 0 6px;text-wrap:balance}
+.bajada{font-size:18px;margin:0 0 14px;text-wrap:balance}
+.separador{width:80%;height:1px;background:var(--azul-titulo);border:0;margin:0 auto 12px}
+.firma{font-weight:700;color:var(--azul-titulo);margin:0}
+.meta{font-size:14px;margin:2px 0 0}
+article{margin-top:24px}
+article p,article li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+article p{margin:0 0 10px}
+article h2{font-family:var(--f-titulos);font-weight:700;font-size:clamp(23px,4.4vw,30px);line-height:1.2;color:var(--texto);margin:32px 0 10px;text-wrap:balance}
+article h3{font-family:var(--f-titulos);font-weight:700;font-size:clamp(19px,3.6vw,22px);line-height:1.25;color:var(--texto);margin:24px 0 6px;text-wrap:balance}
+article strong{font-weight:700}
+article ul{list-style:none;margin:0 0 12px;padding-left:.5in}
+article ul li{position:relative;margin:0}
+article ul li::before{content:"➢";position:absolute;left:-1.4em;color:var(--texto)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--azul-titulo);background:rgba(82,197,235,.12)}
+blockquote p:last-child{margin:0}
+blockquote p:first-child strong{color:var(--azul-titulo);font-family:var(--f-titulos);text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.alerta{border:1px solid var(--azul-titulo);padding:8px 12px;margin:0 0 14px!important}
+.alerta strong{color:var(--azul-titulo)}
+.tabla{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:.5pt solid #000;padding:6px 8px;text-align:center;vertical-align:middle}
+th{background:var(--azul-titulo);color:#fff;font-family:var(--f-cuerpo);font-weight:700}
+td{text-align:center!important}
+.mascota{float:right;width:30%;margin:0 0 12px 24px}
+.mascota img{display:block;width:100%;height:auto}
+.referencias{margin-top:28px;font-size:15px}
+.referencias h2{font-size:22px}
+.referencias p{text-align:left;padding-left:1.5em;text-indent:-1.5em;margin-bottom:6px}
+.fin{clear:both}
+.pie{margin-top:auto;padding-top:48px}
+.cierre{display:block;width:100%;height:auto}
+.pie nav{text-align:center;padding:4px 0 16px}
+@media (max-width:520px){
+  article p,article li{text-align:left}
+  .mascota{float:none;width:60%;margin:0 auto 14px}
+  article ul{padding-left:1.6em}
+  table{min-width:520px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#articulo">Saltar al artículo</a>
+<div class="pagina">
+  <a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a>
+  <img class="encabezado" src="recursos/encabezado-skyline.webp" width="1440" height="325" alt="Micaela Cerezoli">
+  <main id="articulo">
+    <header class="titulo">
+      
+      <h1>Cuando el taller se traba</h1>
+      <p class="bajada">Cómo reactivar al grupo ante los comentarios negativos</p>
+      <hr class="separador">
+      <p class="firma">Mgter. Micaela Nancy Cerezoli</p>
+      <p class="meta">09/12/2026 · 4 min de lectura</p>
+    </header>
+    <article>
+<p>Hay talleres que arrancan bien. A los veinte minutos alguien dice «Esto ya lo intentamos y no funcionó». Otra persona asiente. Una tercera agrega que «sin presupuesto no se puede hacer nada». En cinco minutos la sala ya no piensa soluciones. Ahora enumera imposibles.</p>
+<p>Quien facilita conoce bien esa sensación. El reloj avanza y el objetivo del encuentro queda lejos. La energía del grupo baja. La tentación es apurar el paso, cortar la conversación o seguir como si nada. Ninguna de las tres funciona.</p>
+<p>El comentario negativo no es el problema. Muchas veces trae información valiosa. Hay experiencia acumulada, cansancio legítimo y frustraciones que nadie escuchó. El problema aparece cuando ese comentario ocupa todo el espacio. Ahí el grupo deja de avanzar hacia lo que nos convocó.</p>
+<p>Este texto propone algunas herramientas para reactivar la conversación sin negar lo que se dice. Al final hay una ficha rápida para tres escenarios frecuentes en talleres con equipos municipales, funcionarios y organizaciones de la sociedad civil.</p>
+<h2>Una idea para pensar</h2>
+<p>¿Y si la queja fuera un dato? Detrás de «esto no va a funcionar» suele haber una pregunta sin formular. ¿Quién se hace cargo? ¿Con qué recursos? ¿Por qué esta vez sería distinto? El área de Obras dice que «siempre llegamos tarde» y en realidad describe un problema de coordinación. Desarrollo Social dice que «la gente ya no viene» y en realidad habla de confianza.</p>
+<p>Nuestro trabajo no es convencer al grupo de que todo va a salir bien. Es ayudarlo a transformar la queja en un insumo para avanzar.</p>
+<blockquote>
+<p><strong>Para recordar</strong></p>
+<p>Escuchar no es frenar.</p>
+</blockquote>
+<h2>¿Cómo llevarlo a un taller?</h2>
+<h3>Siete consejos para reactivar un grupo trabado</h3>
+<p>1. <strong>Escuchar antes de redirigir.</strong> Nombrá lo que se dijo con tus palabras. Por ejemplo, «Lo que escucho es que hubo intentos anteriores sin resultado». Reconocer no es darle la razón. Es mostrar que el comentario llegó. Una queja escuchada pierde fuerza.</p>
+<p>2. <strong>Convertir la queja en pregunta.</strong> «Sin presupuesto no se puede» se transforma en «¿Qué podríamos hacer este trimestre con los recursos que ya tenemos?». La pregunta devuelve la responsabilidad al grupo y abre posibilidades.</p>
+<p>3. <strong>Volver al acuerdo inicial.</strong> Tené a la vista el objetivo del taller y los acuerdos de trabajo en un afiche. Si la conversación se desvía, señalalo y preguntá «¿Esto nos acerca a lo que vinimos a hacer hoy?».</p>
+<p>4. <strong>Abrir un estacionamiento.</strong> Un afiche titulado «Estacionamiento» recibe los temas importantes que no corresponden a este encuentro. Lo anotado no se pierde. Se retoma al final con un responsable. Así el tema queda cuidado y el grupo sigue avanzando.</p>
+<p>5. <strong>Cambiar la escala.</strong> Frente a lo imposible, pedí el paso más chico. «Si no podemos resolverlo todo, ¿qué haríamos el lunes a la mañana?». Lo próximo moviliza más que lo ideal.</p>
+<p>6. <strong>Mover el cuerpo y el formato.</strong> Si la energía cae, cambiá la dinámica. Trabajo en parejas, ponerse de pie, rotar de mesa o votar con stickers. A veces el bloqueo no es de ideas. Es de postura.</p>
+<p>7. <strong>Darle un rol a quien critica.</strong> Invitá a la persona más escéptica a ser «detectora de riesgos». Su tarea es anotar qué podría fallar mientras el grupo diseña. La crítica pasa de freno a aporte. Esa mirada mejora la propuesta final.</p>
+<h2>¿Qué aprendizaje nos llevamos?</h2>
+<div class="mascota">
+<img src="recursos/mascota-pensando.webp" alt="Cami, el camaleón de anteojos, piensa sentado sobre un libro con una nube de ideas." loading="lazy">
+</div>
+<p>Un grupo trabado no es un grupo fracasado. Es un grupo que está diciendo algo. Facilitar es, en buena medida, aprender a escuchar ese mensaje. Y hacerlo sin perder de vista el objetivo que nos reunió.</p>
+<p>Los comentarios negativos no se combaten. Se ordenan, se estacionan o se transforman en preguntas. Con respeto, quien llegó desconfiado suele irse con una tarea concreta. Esa es la mejor señal de que el taller avanzó.</p>
+<p>Tal vez valga la pena llevarnos una pregunta. ¿Qué estamos dejando de escuchar cuando apuramos el paso para llegar al objetivo?</p>
+<h3>Ficha de propuestas ante tres escenarios negativos</h3>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th>Escenario</th>
+<th>Señales</th>
+<th>Qué podemos hacer</th>
+<th>Frase para destrabar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>«Esto ya lo probamos y no funcionó»</td>
+<td>Referencias al pasado. Comparaciones con otras gestiones. Brazos cruzados.</td>
+<td>Ronda breve de 5 minutos con la pregunta «¿Qué aprendimos de aquella vez?». Anotar los aprendizajes en tarjetas. Preguntar qué haríamos distinto.</td>
+<td>«Justamente por eso vale la pena. ¿Qué cambiaríamos esta vez?»</td>
+</tr>
+<tr class="even">
+<td>«No hay recursos» o «no depende de nosotros»</td>
+<td>Sensación de impotencia. Todo se deriva a otra área o a otro nivel de gobierno.</td>
+<td>Afiche en dos columnas, «Depende de nosotros» y «No depende de nosotros». Trabajar solo la primera. La segunda va al estacionamiento con un responsable para elevarla.</td>
+<td>«Anotemos esto para elevarlo. Ahora, ¿qué sí está en nuestras manos?»</td>
+</tr>
+<tr class="odd">
+<td>Una voz que monopoliza y contagia el desánimo</td>
+<td>Intervenciones largas. El resto se calla. Tensión entre áreas.</td>
+<td>Pasar a trabajo en tríos. Rondas con tiempo fijo y objeto de la palabra. Ofrecer el rol de detector de riesgos. Conversar a solas en el recreo.</td>
+<td>«Tu mirada nos ayuda a anticipar problemas. ¿Anotás los riesgos mientras el grupo avanza?»</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    <div class="fin"></div>
+  </main>
+  <footer class="pie">
+    <img class="cierre" src="recursos/cierre-skyline.webp" width="1440" height="169" alt="">
+    <nav aria-label="Volver"><a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a></nav>
+  </footer>
+</div>
+</body>
+</html>

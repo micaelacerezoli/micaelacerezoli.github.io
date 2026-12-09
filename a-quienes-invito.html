@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿A quiénes invito al taller? · Micaela Cerezoli</title>
+<meta name="description" content="¿A quiénes invito al taller?">
+<style>
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("recursos/Barlow-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+/* Marca Micaela Cerezoli: página blanca, caja de 720 px donde encabezado, texto, tablas y cierre comparten el mismo ancho */
+:root{
+  --azul-titulo:#4A86E8;
+  --celeste:#0093C7;
+  --celeste-claro:#52C5EB;
+  --azul-profundo:#004AAD;
+  --texto:#000000;
+  --fondo:#FFFFFF;
+  --f-titulos:Arial, Helvetica, sans-serif;
+  --f-cuerpo:"Barlow", Arial, Helvetica, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--fondo);color:var(--texto)}
+body{margin:0;font-family:var(--f-cuerpo);font-size:17px;line-height:1.5}
+.pagina{min-height:100vh;display:flex;flex-direction:column;max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 0}
+a{color:var(--azul-profundo)}
+:focus-visible{outline:3px solid var(--azul-titulo);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--azul-profundo);color:#fff;padding:.6rem 1rem;border-radius:6px;font-weight:700;z-index:5}
+.skip:focus{top:8px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.volver:hover{text-decoration:underline}
+.encabezado{display:block;width:100%;height:auto;margin:4px 0 0}
+header.titulo{text-align:center;margin-top:20px}
+.etiqueta{display:inline-block;font-family:var(--f-titulos);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--azul-titulo);padding:4px 10px;border-radius:3px;margin-bottom:10px}
+h1{font-family:var(--f-titulos);font-weight:700;font-size:clamp(24px,5vw,31px);line-height:1.2;color:var(--azul-titulo);margin:0 0 6px;text-wrap:balance}
+.bajada{font-size:18px;margin:0 0 14px;text-wrap:balance}
+.separador{width:80%;height:1px;background:var(--azul-titulo);border:0;margin:0 auto 12px}
+.firma{font-weight:700;color:var(--azul-titulo);margin:0}
+.meta{font-size:14px;margin:2px 0 0}
+article{margin-top:24px}
+article p,article li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+article p{margin:0 0 10px}
+article h2{font-family:var(--f-titulos);font-weight:700;font-size:clamp(23px,4.4vw,30px);line-height:1.2;color:var(--texto);margin:32px 0 10px;text-wrap:balance}
+article h3{font-family:var(--f-titulos);font-weight:700;font-size:clamp(19px,3.6vw,22px);line-height:1.25;color:var(--texto);margin:24px 0 6px;text-wrap:balance}
+article strong{font-weight:700}
+article ul{list-style:none;margin:0 0 12px;padding-left:.5in}
+article ul li{position:relative;margin:0}
+article ul li::before{content:"➢";position:absolute;left:-1.4em;color:var(--texto)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--azul-titulo);background:rgba(82,197,235,.12)}
+blockquote p:last-child{margin:0}
+blockquote p:first-child strong{color:var(--azul-titulo);font-family:var(--f-titulos);text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.alerta{border:1px solid var(--azul-titulo);padding:8px 12px;margin:0 0 14px!important}
+.alerta strong{color:var(--azul-titulo)}
+.tabla{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:.5pt solid #000;padding:6px 8px;text-align:center;vertical-align:middle}
+th{background:var(--azul-titulo);color:#fff;font-family:var(--f-cuerpo);font-weight:700}
+td{text-align:center!important}
+.mascota{float:right;width:30%;margin:0 0 12px 24px}
+.mascota img{display:block;width:100%;height:auto}
+.referencias{margin-top:28px;font-size:15px}
+.referencias h2{font-size:22px}
+.referencias p{text-align:left;padding-left:1.5em;text-indent:-1.5em;margin-bottom:6px}
+.fin{clear:both}
+.pie{margin-top:auto;padding-top:48px}
+.cierre{display:block;width:100%;height:auto}
+.pie nav{text-align:center;padding:4px 0 16px}
+@media (max-width:520px){
+  article p,article li{text-align:left}
+  .mascota{float:none;width:60%;margin:0 auto 14px}
+  article ul{padding-left:1.6em}
+  table{min-width:520px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#articulo">Saltar al artículo</a>
+<div class="pagina">
+  <a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a>
+  <img class="encabezado" src="recursos/encabezado-skyline.webp" width="1440" height="325" alt="Micaela Cerezoli">
+  <main id="articulo">
+    <header class="titulo">
+      
+      <h1>¿A quiénes invito al taller?</h1>
+      
+      <hr class="separador">
+      <p class="firma">Mgter. Micaela Nancy Cerezoli</p>
+      <p class="meta">09/12/2026 · 4 min de lectura</p>
+    </header>
+    <article>
+<p>Faltan dos semanas para el taller. La sala está reservada y la agenda está lista. Entonces llega la pregunta de siempre. ¿A quiénes invitamos?</p>
+<p>La respuesta rápida suele ser «a todos». Mandamos la invitación a cada área, sumamos dos o tres organizaciones conocidas y esperamos lo mejor. El día del taller la sala está llena. Pero en la mesa faltan las personas clave para decidir. Y sobran voces sin relación con el tema.</p>
+<p>Elegir a los participantes no es un trámite administrativo. Es la primera decisión de diseño del taller. Esa elección define el tipo de conversación posible en la sala.</p>
+<p>En este texto propongo algunas preguntas para armar el público de un taller. Al final hay una ficha para revisar la convocatoria antes de enviarla.</p>
+<h2>El desafío</h2>
+<p>Imaginemos una Secretaría de Ambiente. Quiere mejorar la separación de residuos en los barrios. Organiza un taller y convoca a su propio equipo, a la Dirección de Comunicación y a una cooperativa de recicladores.</p>
+<p>Parece una buena mesa. Sin embargo, nadie de Servicios Públicos está presente. Esa área maneja los camiones y los recorridos. Tampoco hay vecinos ni centros vecinales. Las ideas del taller son buenas. Al día siguiente chocan contra la realidad.</p>
+<blockquote>
+<p><strong>Para recordar</strong></p>
+<p>El problema no fue la dinámica. El problema fue la lista de invitados.</p>
+</blockquote>
+<h2>¿Por qué ellos y no otros?</h2>
+<p>Antes de pensar en nombres, conviene pensar en roles. ¿Quién conoce el problema de cerca? ¿Quién decide sobre los recursos? ¿Quién va a implementar? ¿Quién recibe el impacto?</p>
+<p>Cada pregunta abre un lugar en la mesa. Un taller con todas esas miradas tiene más chances de terminar en acciones concretas. Un taller con una sola mirada termina, en el mejor de los casos, en un buen diagnóstico. Más gente no significa más participación. A veces significa menos.</p>
+<h2>¿Cómo llevarlo a un taller?</h2>
+<h3>Seis tips para armar el público de un taller</h3>
+<p>1. <strong>Empezar por el objetivo, no por la lista.</strong> Primero convendría definir el resultado esperado del encuentro. ¿Un diagnóstico? ¿Una priorización? ¿Un plan con responsables? Cada objetivo pide un público distinto. Un diagnóstico necesita voces cercanas al problema. Un plan necesita personas con capacidad de decisión.</p>
+<p>2. <strong>Mapear los cuatro roles.</strong> Podríamos armar una lista con cuatro columnas. Quienes conocen, quienes deciden, quienes implementan y quienes reciben el impacto. Después convendría ubicar a cada persona o institución en su columna. Una columna vacía es una alerta.</p>
+<p>3. <strong>Pensar en quién puede bloquear.</strong> Toda iniciativa pública tiene actores con poder de veto. Puede ser el área de Hacienda, un gremio o un bloque del Concejo. Invitarlos temprano cuesta menos que convencerlos tarde.</p>
+<p>4. <strong>Cuidar el equilibrio de la mesa.</strong> Sería bueno revisar la proporción entre funcionarios, equipos técnicos y comunidad. También convendría mirar el género, la edad y el territorio. Un intendente frente a tres vecinos genera una conversación desigual. Dos o tres voces de cada grupo equilibran la sala.</p>
+<p>5. <strong>Definir un tamaño posible.</strong> Entre doce y veinticinco personas es un buen rango para trabajar en equipos. Con más gente, la dinámica necesita más facilitadores. Con menos gente, conviene sumar alguna mirada externa.</p>
+<p>6. <strong>Invitar con un porqué.</strong> Cada invitación personal explica el motivo de esa convocatoria. Por ejemplo «Te invitamos por tu experiencia con los recorridos de recolección». Una persona con un rol claro llega con ganas de aportar.</p>
+<h2>¿Qué aprendizaje nos llevamos?</h2>
+<div class="mascota">
+<img src="recursos/mascota-libreta.webp" alt="Cami, el camaleón de anteojos, toma notas en una libreta." loading="lazy">
+</div>
+<p>La lista de invitados es parte del diseño. Cada nombre abre una conversación posible. Cada ausencia también deja una marca.</p>
+<p>Un buen taller no reúne a las personas más disponibles. Reúne a las personas necesarias para mover el problema. Esa elección ocurre antes del primer post-it.</p>
+<p>Tal vez la pregunta para la próxima convocatoria sea otra. ¿Quién falta en esta mesa? ¿Y qué le pasa al plan sin esa voz?</p>
+<h3>Ficha para revisar la convocatoria</h3>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th>Rol</th>
+<th>Pregunta guía</th>
+<th>Ejemplos en un municipio</th>
+<th>¿Está en la lista?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Conoce el problema</td>
+<td>¿Quién lo vive o lo trabaja todos los días?</td>
+<td>Equipos territoriales, vecinos, centros vecinales</td>
+<td>☐ Sí ☐ No</td>
+</tr>
+<tr class="even">
+<td>Decide</td>
+<td>¿Quién tiene la firma o el presupuesto?</td>
+<td>Intendencia, Secretaría de Hacienda, Concejo Deliberante</td>
+<td>☐ Sí ☐ No</td>
+</tr>
+<tr class="odd">
+<td>Implementa</td>
+<td>¿Quién hace el trabajo después del taller?</td>
+<td>Servicios Públicos, áreas técnicas, cooperativas</td>
+<td>☐ Sí ☐ No</td>
+</tr>
+<tr class="even">
+<td>Recibe el impacto</td>
+<td>¿A quién le cambia la vida esta decisión?</td>
+<td>Vecinos, comercios, escuelas, organizaciones sociales</td>
+<td>☐ Sí ☐ No</td>
+</tr>
+<tr class="odd">
+<td>Puede bloquear</td>
+<td>¿Quién podría frenar la iniciativa?</td>
+<td>Gremios, áreas de control, actores políticos</td>
+<td>☐ Sí ☐ No</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    <div class="fin"></div>
+  </main>
+  <footer class="pie">
+    <img class="cierre" src="recursos/cierre-skyline.webp" width="1440" height="169" alt="">
+    <nav aria-label="Volver"><a class="volver" href="../index.html#cuaderno">← Volver al Cuaderno</a></nav>
+  </footer>
+</div>
+</body>
+</html>
